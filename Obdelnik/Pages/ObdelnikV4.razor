@@ -1,0 +1,48 @@
+﻿@page "/obdelnik4"
+
+<PageTitle>Obdelník V4</PageTitle>
+
+<h1>Obdelnik V3 - pomocí formuláře</h1>
+
+<div class="card">
+    <div class="card-header">Zadání</div>
+    <div class="card-body">
+        <EditForm Model="form" OnValidSubmit="Vypocitej">
+            <DataAnnotationsValidator />
+            <ValidationSummary />
+
+            <div class="mb-3 mt-3">
+                <label for="stranaA" class="form-label">Zadej stranu A:</label>
+                <input type="number" class="form-control" id="stranaA" @bind-value="form.StranaA" placeholder="Zadej stranu A">
+                <ValidationMessage For="@(() => form.StranaA)" />
+            </div>
+            <div class="mb-3 mt-3">
+                <label for="stranaB" class="form-label">Zadej stranu B:</label>
+                <input type="number" class="form-control" id="stranaB" @bind-value="form.StranaB" placeholder="Zadej stranu B">
+                <ValidationMessage For="@(() => form.StranaB)" />
+            </div>
+
+            <button type="submit" class="btn btn-success">Výpočet</button>
+        </EditForm>
+    </div>
+</div>
+
+@if (obdelnik is not null)
+{
+    <div class="mt-2">
+        <h2>Výsledek:</h2>
+        <p><strong>Obvod:</strong> @($"{obdelnik.Obvod:N0}")</p>
+        <p><strong>Obsah:</strong> @($"{obdelnik.Obsah:N0}")</p>
+        <p><strong>Uhlopříčka:</strong> @($"{obdelnik.Uhlopricka:N2}")</p>
+    </div>
+}
+
+@code {
+    private readonly Models.ObdelnikForm form = new Models.ObdelnikForm();
+    private Models.Obdelnik2? obdelnik;
+
+    private void Vypocitej()
+    {
+        obdelnik = new Models.Obdelnik2(form.StranaA, form.StranaB);
+    }
+}
